@@ -180,7 +180,7 @@ au_add_user_check_password (const char *name, DB_VALUE *password, bool *skip_pas
   int client_type;
 
   *skip_password = false;
-  if (!au_is_complexity_policy_enabled ())
+  if (!au_is_account_policy_enabled ())
     {
       return NO_ERROR;
     }

@@ -237,7 +237,7 @@ match_password (const char *user, const char *database)
 }
 
 /*
- * Password complexity policy (enable_complexity_policy)
+ * Password complexity policy (enable_account_policy)
  */
 
 /* the only special characters a password may contain */
@@ -365,15 +365,15 @@ au_password_has_sequence (const char *keys)
 }
 
 /*
- * au_is_complexity_policy_enabled - whether enable_complexity_policy is on
+ * au_is_account_policy_enabled - whether enable_account_policy is on
  *   return: true if on
  *
  * Note: On a client the value is the one of the server (PRM_FORCE_SERVER).
  */
 bool
-au_is_complexity_policy_enabled (void)
+au_is_account_policy_enabled (void)
 {
-  return prm_get_bool_value (PRM_ID_ENABLE_COMPLEXITY_POLICY);
+  return prm_get_bool_value (PRM_ID_ENABLE_ACCOUNT_POLICY);
 }
 
 /*
@@ -382,7 +382,7 @@ au_is_complexity_policy_enabled (void)
  *   user_name(in): name of the user the password is set for (may be NULL)
  *   password(in): new password; NULL or empty is a violation
  *
- * Note: The caller checks au_is_complexity_policy_enabled () first. Every violation reports the same error,
+ * Note: The caller checks au_is_account_policy_enabled () first. Every violation reports the same error,
  *       so the message gives no hint about which rule failed.
  */
 int
@@ -497,7 +497,7 @@ au_set_password_internal (MOP user, const char *password, int encode, char encry
     }
   else
     {
-      if (au_is_complexity_policy_enabled ())
+      if (au_is_account_policy_enabled ())
 	{
 	  if (encode)
 	    {

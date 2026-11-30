@@ -172,7 +172,7 @@ parse_user_define_line (char *line_buffer, FILE * output_file)
   if (token != NULL && strcasecmp (token, COMMAND_USER) == 0)
     {
       /* the file can not give a password, so no user is made from it under the complexity policy */
-      if (au_is_complexity_policy_enabled ())
+      if (au_is_account_policy_enabled ())
 	{
 	  er_set (ER_ERROR_SEVERITY, ARG_FILE_LINE, ER_AU_PASSWORD_POLICY_VIOLATION, 0);
 	  fprintf (output_file, "%s\n", db_error_string (3));

@@ -2074,7 +2074,7 @@ do_create_user (const PARSER_CONTEXT * parser, const PT_NODE * statement)
     }
 
   /* with the complexity policy, PASSWORD is required and checked before the user is created */
-  if (au_is_complexity_policy_enabled ())
+  if (au_is_account_policy_enabled ())
     {
       node = statement->info.create_user.password;
       password = (node && IS_STRING (node)) ? GET_STRING (node) : NULL;
