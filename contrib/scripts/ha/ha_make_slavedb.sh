@@ -271,8 +271,7 @@ function get_output_from_replica()
 
 function check_version()
 {
-	cubrid_version=$(cubrid_rel)
-	cubrid_version=${cubrid_version#*(}
+	cubrid_version=$(cubrid_rel | awk 'NF > 0 {print $2; exit}')
 	cubrid_major=$(echo ${cubrid_version} | cut -d '.' -f 1)
 	cubrid_minor=$(echo ${cubrid_version} | cut -d '.' -f 2)
 	script_major=$(echo ${script_version} | cut -d '.' -f 1)

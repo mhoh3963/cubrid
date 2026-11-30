@@ -497,7 +497,7 @@ main (int argc, char **argv)
 
   if (argc == 2 && strcmp (argv[1], "--version") == 0)
     {
-      fprintf (stderr, "%s (%s)\n", PACKAGE_STRING, VERSION_STRING);
+      fprintf (stderr, "%s\n", PRODUCT_STRING);
       return 3;
     }
 

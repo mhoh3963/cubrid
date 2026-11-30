@@ -113,16 +113,11 @@ void
 rel_copy_version_string (char *buf, size_t len)
 {
 #if defined (CUBRID_OWFS)
-  snprintf (buf, len, "%s (%s) (%dbit owfs %s build for %s) (%s %s)", rel_name (), rel_build_number (),
-	    rel_bit_platform (), rel_build_type (), rel_build_os (), __DATE__, __TIME__);
+  snprintf (buf, len, "%s (%dbit owfs %s build for %s)", rel_display_version (), rel_bit_platform (),
+	    rel_build_type (), rel_build_os ());
 #else /* CUBRID_OWFS */
-#if defined (VERSION_STRING)
-  snprintf (buf, len, "%s (%s) (%dbit %s build for %s) (%s %s)", rel_name (), rel_version_string (),
-	    rel_bit_platform (), rel_build_type (), rel_build_os (), __DATE__, __TIME__);
-#else /* VERSION_STRING */
-  snprintf (buf, len, "%s (%s) (%dbit %s build for %s) (%s %s)", rel_name (), rel_build_number (),
-	    rel_bit_platform (), rel_build_type (), rel_build_os (), __DATE__, __TIME__);
-#endif /* VERSION_STRING */
+  snprintf (buf, len, "%s (%dbit %s build for %s)", rel_display_version (), rel_bit_platform (), rel_build_type (),
+	    rel_build_os ());
 #endif /* CUBRID_OWFS */
 }
 
@@ -138,7 +133,7 @@ rel_name (void)
 
 /*
  * rel_display_version - Name of the product with the full version, as shown on the screen
- *   return: static character string, e.g. "CUBRID 11.4 (11.4.7.1996-76c8c0e)"
+ *   return: static character string, e.g. "CUBRID 11.4 (Patch 7 1996-76c8c0e)"
  */
 const char *
 rel_display_version (void)
