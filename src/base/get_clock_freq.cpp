@@ -22,6 +22,7 @@
 
 #ident "$Id$"
 
+/* CBRD-28409 CI test: rename with content change */
 #include "config.h"
 
 #include <fcntl.h>

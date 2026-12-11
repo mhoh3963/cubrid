@@ -115,7 +115,7 @@ set(BASE_SOURCES
   ${BASE_DIR}/mprec.c
   ${BASE_DIR}/object_representation_sr.c
   ${BASE_DIR}/packer.cpp
-  ${BASE_DIR}/get_clock_freq.c
+  ${BASE_DIR}/get_clock_freq.cpp
   ${BASE_DIR}/perf.cpp
   ${BASE_DIR}/pinnable_buffer.cpp
   ${BASE_DIR}/pinning.cpp
@@ -426,7 +426,7 @@ set(PARALLEL_QUERY_SOURCES
   ${PARALLEL_QUERY_DIR}/px_worker_manager_global.cpp
   ${PARALLEL_QUERY_DIR}/px_worker_manager.cpp
   ${PARALLEL_QUERY_DIR}/px_callable_task.cpp
-  ${PARALLEL_QUERY_DIR}/px_sort.c
+  ${PARALLEL_QUERY_DIR}/px_sort.cpp
   ${PARALLEL_QUERY_DIR}/px_thread_safe_queue.cpp
   ${PARALLEL_QUERY_DIR}/px_task_manager.cpp
   ${PARALLEL_QUERY_DIR}/px_parallel.cpp
